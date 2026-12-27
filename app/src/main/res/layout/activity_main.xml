@@ -9,42 +9,41 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:gravity="center"
-        android:padding="24dp">
+        android:gravity="center_horizontal"
+        android:padding="20dp">
 
         <ImageView
-            android:layout_width="76dp"
-            android:layout_height="76dp"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
             android:src="@drawable/ic_sticker_logo"
             android:contentDescription="Ikon Stiker"
-            android:layout_marginBottom="12dp" />
+            android:layout_marginBottom="8dp" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Zip ke Stiker WA"
-            android:textSize="26sp"
+            android:text="Zip ke Stiker WA Pro"
+            android:textSize="24sp"
             android:textStyle="bold"
-            android:textColor="#FFFFFF"
-            android:letterSpacing="0.02" />
+            android:textColor="#FFFFFF" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Konversi file .ZIP dari Telegram ke stiker 512×512 WebP dan tambahkan langsung ke WhatsApp."
-            android:textSize="13sp"
+            android:text="Auto Split &gt;30 stiker • Multi-Pack • Preview Grid • Outline &amp; Teks"
+            android:textSize="12sp"
             android:textColor="#CCFFFFFF"
             android:gravity="center"
-            android:layout_marginTop="6dp"
-            android:layout_marginBottom="24dp" />
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="16dp" />
 
-        <!-- Kartu Liquid Glass -->
+        <!-- Kartu Kontrol Liquid Glass -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:background="@drawable/bg_glass_card"
-            android:padding="20dp">
+            android:padding="18dp">
 
             <TextView
                 android:layout_width="wrap_content"
@@ -59,8 +58,8 @@
             <EditText
                 android:id="@+id/etPackName"
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:hint="Contoh: Stiker Keren"
+                android:layout_height="46dp"
+                android:hint="Contoh: Stiker Tele"
                 android:text="Stiker Tele"
                 android:textColor="#FFFFFF"
                 android:textColorHint="#99FFFFFF"
@@ -68,19 +67,28 @@
                 android:paddingHorizontal="14dp"
                 android:inputType="text"
                 android:singleLine="true"
-                android:layout_marginBottom="18dp" />
+                android:layout_marginBottom="12dp" />
+
+            <CheckBox
+                android:id="@+id/cbOutline"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Tambah Outline Putih Stiker"
+                android:textColor="#FFFFFF"
+                android:buttonTint="#25D366"
+                android:layout_marginBottom="12dp" />
 
             <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btnPickZip"
                 android:layout_width="match_parent"
-                android:layout_height="52dp"
+                android:layout_height="50dp"
                 android:text="1. Pilih File .ZIP"
                 android:textAllCaps="false"
                 android:textSize="15sp"
                 android:textStyle="bold"
                 android:textColor="#FFFFFF"
                 android:background="@drawable/btn_glass_secondary"
-                android:layout_marginBottom="14dp" />
+                android:layout_marginBottom="10dp" />
 
             <ProgressBar
                 android:id="@+id/progressBar"
@@ -99,30 +107,37 @@
                 android:textSize="13sp"
                 android:textColor="#E6FFFFFF"
                 android:gravity="center"
-                android:paddingVertical="8dp"
-                android:layout_marginBottom="14dp" />
+                android:paddingVertical="6dp" />
 
-            <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/btnAddToWA"
+            <!-- Tombol-tombol Auto Split Pack akan muncul otomatis di sini -->
+            <LinearLayout
+                android:id="@+id/llPackButtons"
                 android:layout_width="match_parent"
-                android:layout_height="54dp"
-                android:text="2. Tambahkan ke WhatsApp"
-                android:textAllCaps="false"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                android:textColor="#FFFFFF"
-                android:background="@drawable/btn_glass_primary"
-                android:enabled="false"
-                android:alpha="0.6" />
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginTop="8dp" />
         </LinearLayout>
 
+        <!-- Preview Grid -->
         <TextView
+            android:id="@+id/tvPreviewTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Minimal 3 &amp; maksimal 30 stiker per pack (standar WhatsApp)."
+            android:text="Ketuk stiker untuk tambah teks / ubah emoji / hapus"
             android:textSize="12sp"
-            android:textColor="#99FFFFFF"
+            android:textColor="#CCFFFFFF"
             android:gravity="center"
-            android:layout_marginTop="18dp" />
+            android:visibility="gone"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="8dp" />
+
+        <GridLayout
+            android:id="@+id/gridPreview"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:columnCount="4"
+            android:alignmentMode="alignMargins"
+            android:useDefaultMargins="true" />
+
     </LinearLayout>
 </ScrollView>
