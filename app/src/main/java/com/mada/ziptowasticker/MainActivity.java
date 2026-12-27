@@ -147,7 +147,9 @@ public class MainActivity extends AppCompatActivity {
         int h = Math.round(orig.getHeight() * scale);
         Bitmap scaled = Bitmap.createScaledBitmap(orig, w, h, true);
         canvas.drawBitmap(scaled, (targetSize - w) / 2f, (targetSize - h) / 2f, null);
-        scaled.recycle();
+        if (scaled != orig) {
+            scaled.recycle();
+        }
 
         Bitmap.CompressFormat format = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
                 ? Bitmap.CompressFormat.WEBP_LOSSY
@@ -177,7 +179,9 @@ public class MainActivity extends AppCompatActivity {
         int h = Math.round(orig.getHeight() * scale);
         Bitmap scaled = Bitmap.createScaledBitmap(orig, w, h, true);
         canvas.drawBitmap(scaled, (size - w) / 2f, (size - h) / 2f, null);
-        scaled.recycle();
+        if (scaled != orig) {
+            scaled.recycle();
+        }
 
         try (FileOutputStream fos = new FileOutputStream(trayFile)) {
             canvasBmp.compress(Bitmap.CompressFormat.PNG, 100, fos);
