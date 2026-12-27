@@ -64,6 +64,7 @@ public class MainActivity extends AppCompatActivity {
     private void processZipInBackground(Uri zipUri) {
         btnPickZip.setEnabled(false);
         btnAddToWA.setEnabled(false);
+        btnAddToWA.setAlpha(0.5f);
         progressBar.setVisibility(View.VISIBLE);
         tvStatus.setText("Memproses & mengonversi gambar...");
 
@@ -123,9 +124,11 @@ public class MainActivity extends AppCompatActivity {
                     if (finalCount >= 3) {
                         tvStatus.setText("Berhasil mengonversi " + finalCount + " stiker (512x512 WebP)! Siap ditambah ke WhatsApp.");
                         btnAddToWA.setEnabled(true);
+                        btnAddToWA.setAlpha(1.0f);
                     } else {
                         tvStatus.setText("Hanya ditemukan " + finalCount + " gambar. WhatsApp butuh minimal 3 stiker per pack.");
                         btnAddToWA.setEnabled(false);
+                        btnAddToWA.setAlpha(0.5f);
                     }
                 });
 
@@ -133,6 +136,8 @@ public class MainActivity extends AppCompatActivity {
                 runOnUiThread(() -> {
                     progressBar.setVisibility(View.GONE);
                     btnPickZip.setEnabled(true);
+                    btnAddToWA.setEnabled(false);
+                    btnAddToWA.setAlpha(0.5f);
                     tvStatus.setText("Gagal memproses ZIP: " + e.getMessage());
                 });
             }
