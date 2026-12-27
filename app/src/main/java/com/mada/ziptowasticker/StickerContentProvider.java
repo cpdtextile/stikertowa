@@ -41,18 +41,20 @@ public class StickerContentProvider extends ContentProvider {
     public Cursor query(@NonNull Uri uri, @Nullable String[] projection, @Nullable String selection,
                         @Nullable String[] selectionArgs, @Nullable String sortOrder) {
         int code = matcher.match(uri);
-        if (code == METADATA || code == METADATA_SINGLE) {
-            return getPackMetadataCursor(uri);
+        if (code == METADATA) {
+            return getPackMetadataCursor(uri, null);
+        } else if (code == METADATA_SINGLE) {
+            return getPackMetadataCursor(uri, uri.getLastPathSegment());
         } else if (code == STICKERS) {
-            return getStickersCursor(uri);
+            return getStickersCursor(uri, uri.getLastPathSegment());
         }
         return null;
     }
 
-    private Cursor getPackMetadataCursor(Uri uri) {
+    private Cursor getPackMetadataCursor(Uri uri, @Nullable String targetPackId) {
         Context ctx = getContext();
         SharedPreferences prefs = ctx.getSharedPreferences("pack_prefs", Context.MODE_PRIVATE);
-        String packName = prefs.getString("pack_name", "Stiker Tele");
+        String packIdsCsv = prefs.getString("all_pack_ids", "");
 
         String[] cols = new String[]{
                 "sticker_pack_identifier",
@@ -70,29 +72,42 @@ public class StickerContentProvider extends ContentProvider {
                 "animated_sticker_pack"
         };
         MatrixCursor cursor = new MatrixCursor(cols);
-        cursor.addRow(new Object[]{
-                MainActivity.PACK_ID,
-                packName,
-                MainActivity.PACK_PUBLISHER,
-                "tray.png",
-                "", "", "", "", "", "",
-                "1",
-                1,
-                0
-        });
+
+        if (!packIdsCsv.isEmpty()) {
+            for (String id : packIdsCsv.split(",")) {
+                if (id.isEmpty()) continue;
+                if (targetPackId != null && !id.equals(targetPackId)) continue;
+                String name = prefs.getString("name_" + id, "Stiker Tele");
+                cursor.addRow(new Object[]{
+                        id,
+                        name,
+                        "ZipToWASticker",
+                        "tray.png",
+                        "", "", "", "", "", "",
+                        prefs.getString("ver_" + id, "1"),
+                        1,
+                        0
+                });
+            }
+        }
         cursor.setNotificationUri(ctx.getContentResolver(), uri);
         return cursor;
     }
 
-    private Cursor getStickersCursor(Uri uri) {
+    private Cursor getStickersCursor(Uri uri, String packId) {
         Context ctx = getContext();
         SharedPreferences prefs = ctx.getSharedPreferences("pack_prefs", Context.MODE_PRIVATE);
-        int count = prefs.getInt("sticker_count", 0);
+        String filesCsv = prefs.getString("files_" + packId, "");
 
         String[] cols = new String[]{"sticker_file_name", "sticker_emoji"};
         MatrixCursor cursor = new MatrixCursor(cols);
-        for (int i = 1; i <= count; i++) {
-            cursor.addRow(new Object[]{String.format("sticker_%02d.webp", i), "😄"});
+
+        if (!filesCsv.isEmpty()) {
+            for (String f : filesCsv.split(",")) {
+                if (f.isEmpty()) continue;
+                String emoji = prefs.getString("emoji_" + packId + "_" + f, "😄");
+                cursor.addRow(new Object[]{f, emoji});
+            }
         }
         cursor.setNotificationUri(ctx.getContentResolver(), uri);
         return cursor;
@@ -121,9 +136,7 @@ public class StickerContentProvider extends ContentProvider {
         if (code == METADATA) return "vnd.android.cursor.dir/vnd." + BuildConfig.CONTENT_PROVIDER_AUTHORITY + ".metadata";
         if (code == METADATA_SINGLE) return "vnd.android.cursor.item/vnd." + BuildConfig.CONTENT_PROVIDER_AUTHORITY + ".metadata";
         if (code == STICKERS) return "vnd.android.cursor.dir/vnd." + BuildConfig.CONTENT_PROVIDER_AUTHORITY + ".stickers";
-        if (code == STICKER_ASSET) {
-            return uri.toString().endsWith(".png") ? "image/png" : "image/webp";
-        }
+        if (code == STICKER_ASSET) return uri.toString().endsWith(".png") ? "image/png" : "image/webp";
         return null;
     }
 
