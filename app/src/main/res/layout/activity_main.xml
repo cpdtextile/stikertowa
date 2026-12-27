@@ -1,84 +1,128 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="20dp"
-    android:gravity="center_horizontal"
-    android:background="#F5F7F6">
+    android:fillViewport="true"
+    android:background="@drawable/bg_liquid_gradient">
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Zip ke Stiker WhatsApp"
-        android:textSize="22sp"
-        android:textStyle="bold"
-        android:textColor="#075E54"
-        android:layout_marginTop="24dp" />
-
-    <TextView
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Pilih file .zip berisi gambar (PNG/JPG/WEBP) dari Telegram. Otomatis dikonversi ke 512x512 WebP dan siap ditambah ke WhatsApp."
-        android:textSize="14sp"
-        android:textColor="#555555"
+        android:orientation="vertical"
         android:gravity="center"
-        android:layout_marginTop="8dp"
-        android:layout_marginBottom="24dp" />
+        android:padding="24dp">
 
-    <EditText
-        android:id="@+id/etPackName"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="Nama Pack Stiker (misal: Stiker Tele)"
-        android:text="Stiker Tele"
-        android:background="@android:drawable/edit_text"
-        android:padding="12dp"
-        android:layout_marginBottom="12dp" />
+        <ImageView
+            android:layout_width="76dp"
+            android:layout_height="76dp"
+            android:src="@drawable/ic_sticker_logo"
+            android:contentDescription="Ikon Stiker"
+            android:layout_marginBottom="12dp" />
 
-    <Button
-        android:id="@+id/btnPickZip"
-        android:layout_width="match_parent"
-        android:layout_height="52dp"
-        android:text="1. Pilih File .ZIP"
-        android:backgroundTint="#128C7E"
-        android:textColor="#FFFFFF"
-        android:layout_marginBottom="12dp" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Zip ke Stiker WA"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:letterSpacing="0.02" />
 
-    <ProgressBar
-        android:id="@+id/progressBar"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:visibility="gone"
-        android:layout_marginBottom="8dp" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Konversi file .ZIP dari Telegram ke stiker 512×512 WebP dan tambahkan langsung ke WhatsApp."
+            android:textSize="13sp"
+            android:textColor="#CCFFFFFF"
+            android:gravity="center"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="24dp" />
 
-    <TextView
-        android:id="@+id/tvStatus"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Belum ada file ZIP dipilih."
-        android:textSize="14sp"
-        android:textColor="#333333"
-        android:gravity="center"
-        android:padding="12dp"
-        android:layout_marginBottom="20dp" />
+        <!-- Kartu Liquid Glass -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_glass_card"
+            android:padding="20dp">
 
-    <Button
-        android:id="@+id/btnAddToWA"
-        android:layout_width="match_parent"
-        android:layout_height="56dp"
-        android:text="2. Tambahkan ke WhatsApp"
-        android:backgroundTint="#25D366"
-        android:textColor="#FFFFFF"
-        android:textStyle="bold"
-        android:enabled="false" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="NAMA PACK STIKER"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.08"
+                android:textColor="#E6FFFFFF"
+                android:layout_marginBottom="6dp" />
 
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Catatan: WhatsApp membatasi minimal 3 dan maksimal 30 stiker per pack."
-        android:textSize="12sp"
-        android:textColor="#777777"
-        android:gravity="center"
-        android:layout_marginTop="16dp" />
-</LinearLayout>
+            <EditText
+                android:id="@+id/etPackName"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:hint="Contoh: Stiker Keren"
+                android:text="Stiker Tele"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#99FFFFFF"
+                android:background="@drawable/bg_glass_input"
+                android:paddingHorizontal="14dp"
+                android:inputType="text"
+                android:singleLine="true"
+                android:layout_marginBottom="18dp" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnPickZip"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:text="1. Pilih File .ZIP"
+                android:textAllCaps="false"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"
+                android:background="@drawable/btn_glass_secondary"
+                android:layout_marginBottom="14dp" />
+
+            <ProgressBar
+                android:id="@+id/progressBar"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_gravity="center"
+                android:indeterminateTint="#25D366"
+                android:visibility="gone"
+                android:layout_marginBottom="8dp" />
+
+            <TextView
+                android:id="@+id/tvStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Belum ada file ZIP dipilih."
+                android:textSize="13sp"
+                android:textColor="#E6FFFFFF"
+                android:gravity="center"
+                android:paddingVertical="8dp"
+                android:layout_marginBottom="14dp" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnAddToWA"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:text="2. Tambahkan ke WhatsApp"
+                android:textAllCaps="false"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"
+                android:background="@drawable/btn_glass_primary"
+                android:enabled="false"
+                android:alpha="0.6" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Minimal 3 &amp; maksimal 30 stiker per pack (standar WhatsApp)."
+            android:textSize="12sp"
+            android:textColor="#99FFFFFF"
+            android:gravity="center"
+            android:layout_marginTop="18dp" />
+    </LinearLayout>
+</ScrollView>
