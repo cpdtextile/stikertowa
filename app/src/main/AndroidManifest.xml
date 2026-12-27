@@ -8,9 +8,11 @@
 
     <application
         android:allowBackup="true"
+        android:icon="@drawable/ic_sticker_logo"
+        android:roundIcon="@drawable/ic_sticker_logo"
         android:label="Zip ke Stiker WA"
         android:supportsRtl="true"
-        android:theme="@style/Theme.MaterialComponents.DayNight.DarkActionBar">
+        android:theme="@style/Theme.MaterialComponents.DayNight.NoActionBar">
 
         <activity
             android:name=".MainActivity"
